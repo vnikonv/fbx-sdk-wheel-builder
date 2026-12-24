@@ -10,17 +10,17 @@ jobs:
             matrix:
                 include:
                     - os: ubuntu-latest
-                      python: "3.7"
+                      python: "3.7.9"
                       py: "37"
                       platform: manylinux_2_28_x86_64
 
                     - os: ubuntu-latest
-                      python: "3.9"
+                      python: "3.9.13"
                       py: "39"
                       platform: manylinux_2_28_x86_64
 
                     - os: ubuntu-latest
-                      python: "3.11"
+                      python: "3.11.9"
                       py: "311"
                       platform: manylinux_2_28_x86_64
 
@@ -40,7 +40,7 @@ jobs:
               with:
                   path: |
                       cache
-                  key: fbx-2020.3.11-${{ runner.os }}
+                  key: fbx-2020.3.12-${{ runner.os }}
 
             - name: Clear all *.whl files in the cache folder
               if: always()
@@ -77,6 +77,6 @@ jobs:
               uses: actions/upload-artifact@v7
               if: success() || failure()
               with:
-                  name: fbx-2020.3.11-py${{ matrix.python }}-${{ matrix.platform }}
+                  name: fbx-2020.3.12-py${{ matrix.python }}-${{ matrix.platform }}
                   path: wheelhouse/*.whl
                   if-no-files-found: ignore

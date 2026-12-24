@@ -17,13 +17,13 @@ jobs:
                       arch: x86_64
 
                     - os: macos-15-intel
-                      python: "3.9"
+                      python: "3.9.13"
                       py: "39"
                       platform: macosx_x86_64
                       arch: x86_64
 
                     - os: macos-15-intel
-                      python: "3.11"
+                      python: "3.11.9"
                       py: "311"
                       platform: macosx_x86_64
                       arch: x86_64
@@ -36,13 +36,13 @@ jobs:
 
                     # macOS arm64
                     - os: macos-latest
-                      python: "3.9"
+                      python: "3.9.13"
                       py: "39"
                       platform: macosx_arm64
                       arch: arm64
 
                     - os: macos-latest
-                      python: "3.11"
+                      python: "3.11.9"
                       py: "311"
                       platform: macosx_arm64
                       arch: arm64
@@ -55,13 +55,13 @@ jobs:
 
                     # macOS universal2
                     - os: macos-latest
-                      python: "3.9"
+                      python: "3.9.13"
                       py: "39"
                       platform: macosx_universal2
                       arch: universal2
 
                     - os: macos-latest
-                      python: "3.11"
+                      python: "3.11.9"
                       py: "311"
                       platform: macosx_universal2
                       arch: universal2
@@ -82,7 +82,7 @@ jobs:
               uses: actions/cache@v6
               with:
                   path: cache
-                  key: fbx-2020.3.11-${{ runner.os }}
+                  key: fbx-2020.3.12-${{ runner.os }}
 
             - name: Clear all *.whl and *.pkg files in the cache folder
               if: always()
@@ -117,6 +117,6 @@ jobs:
               uses: actions/upload-artifact@v7
               if: success() || failure()
               with:
-                  name: fbx-2020.3.11-py${{ matrix.python }}-${{ matrix.platform }}
+                  name: fbx-2020.3.12-py${{ matrix.python }}-${{ matrix.platform }}
                   path: wheelhouse/*.whl
                   if-no-files-found: ignore
